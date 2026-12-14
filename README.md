@@ -14,7 +14,6 @@ Claudio Studio was designed with the aim of simplifying the process of working w
 - [Features](#features)
 - [Usage](#usage)
 - [Future Enhancements](#future-enhancements)
-- [License](#license)
 
 ## Project Overview 
 
@@ -24,50 +23,35 @@ Claudio Studio was designed with the aim of simplifying the process of working w
 
 ## Setup and Installation
 
-1. Clone the project repository.
+Needs Node.js and Python 3. There is no `package.json`, so install the Node packages the server uses by hand, plus the Python packages for training:
 
-   ```
-   git clone https://github.com/mrconter1/ClaudioStudio.git
-   ```
+```
+git clone https://github.com/mrconter1/Claudio.git
+cd Claudio
+npm install express socket.io wav-decoder
+pip install numpy pandas librosa tensorflow scikit-learn
+node server.js
+```
 
-2. Navigate to the project directory
-   ```
-   cd ClaudioStudio
-   ```
+Then open `http://localhost:8000`.
 
-3. Install dependencies
-
-   ```
-   npm install
-   ```
-
-4. Run the server side application
-
-   ```
-   npm start
-   ```
-
-5. You can now access Claudio Studio at `localhost:3000`.
-
-6. Data is to be placed in a `public/data` folder. One _.wav_ file with corresponding _.label_ file.
-
-*Note: Make sure you have Node.js and Python installed in your system before running the above commands. If not installed, you can download them [here](https://nodejs.org/en/download/) and [here](https://www.python.org/downloads/) respectively.*
+Put your data in a `public/data` folder: one `.wav` file per recording with a `.label` file of the same name next to it.
 
 ## Features
 
-- **Audio Visualization:** Visualize your sound file in a waveform.
-- **Audio Annotation:** Annotate your sound files with labels
-- **Audio Segmentation:** Divide your sound files into several segments.
-- **Train Model:** Train a simple machine learning model on your annotated sound files.
-- **Model Evaluation:** Evaluate your model's performance.
+- **Audio Visualization:** Show a sound file as a waveform.
+- **Audio Annotation and Segmentation:** Mark segments on the waveform with labels.
+- **Train Model:** Train a simple LSTM model (`train.py`) on the labelled files from the browser.
 
 ## Usage
 
-1. Upload a `.wav` audio file and its corresponding `.label` file. Make sure both files have the same name except the extension.
+1. Place `.wav` and `.label` files in `public/data`.
 2. Select a file from the side navigation list.
 3. Use the controls to play, pause, step back, step forward, and stop.
-4. Annotate and label your sound files by clicking on the waveform. Labels can be adjusted or deleted. 
-5. Once you're satisfied with your labels, click on "Train Model" to train a simple machine learning model.
+4. Annotate and label your sound files by clicking on the waveform. Labels can be adjusted or deleted.
+5. Click "Train Model" to train the model; its output is shown in the page.
+
+Status: an experiment from August 2023, not developed since.
 
 ## Future Enhancements
 
@@ -78,9 +62,3 @@ Claudio Studio was designed with the aim of simplifying the process of working w
 5. **Introduce an Evaluation Framework:** Plan to introduce a robust evaluation framework to gauge the model performance effectively.
 6. **Make it easier to add new data:** Allow easier adding of new data.
 7. **Encapsulation in a docker container:** Plan to encapsulate the entire application in a docker container for easy installation and deployment.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
-Note: This application is intended for educational purposes and is not suitable for commercial use in its current form. However, suggestions for improvements and contributions are welcome.
